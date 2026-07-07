@@ -28,7 +28,7 @@ extern "C" void svc_hook(
 ---
 
 ## 💻 Пример использования
-```
+```cpp
 #include <iostream>
 #include <sys/mman.h>
 #include <string.h>
