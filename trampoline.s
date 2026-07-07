@@ -49,7 +49,7 @@ trampoline:
 	br x8//возвращаемся в код
     
 
-padding: .word 0xdeadbeef //тут нечетное число опкод и посему пидор на плюсах адреса пишет на 4 байта позже чем надо
+padding: .word 0xdeadbeef //тут нечетное число опкод и посему пишет на 4 байта позже чем надо
 svc_handler: .dword 0xdeadbeefdeadbeef
 svc_ret_handler: .dword 0xdeadbeefdeadbeef
 next_oppcode: .dword 0xdeadbeefdeadbeef
@@ -57,5 +57,3 @@ next_oppcode: .dword 0xdeadbeefdeadbeef
 //next_oppcode это адрес след опкоды после svc 0
 //svc_handler(svc_info *)
 //новый x0( будет восприниматься прогой как возврат сискала) = svc_ret_handler(x0 регистр(ориг возврат сискала))
-
-//p.s. везде написал 0xdeadbeef т.к. похуй и спп часть это все заменит на то что нужно
