@@ -62,7 +62,7 @@ int main(){
     //теперь с хуком 
     svc_hook((void*)(region+16),(void*)(region+24),svc_handler_test,svc_ret_handler_test);
     
-    std::cout<<logg("huy\n")<<std::endl;//вывод hello\n7777
+    std::cout<<logg("BBBBBBBBBBBBBBBBBB\n")<<std::endl;//вывод hello\n7777
     
     return 0;
 }
