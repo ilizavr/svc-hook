@@ -39,7 +39,7 @@ char shellcode[]={
 
 void svc_handler_test(struct svc_info *ss){
     ss->x[1] = (long long)"hello\n bobraaaa";//замена строки для вывода
-    ss->x[2] = 6;//количество символов
+    ss->x[2] = 5;//количество символов
 }
 
 long long svc_ret_handler_test(long long x0){
@@ -57,12 +57,12 @@ int main(){
     int (*logg)(char *)= (decltype(logg))region;
     
     //без хука
-    std::cout<<logg("test\n")<<std::endl;//вывод test\nмусор24
+    std::cout<<logg("AAAAAAAAAAAAAAAAAA\n")<<std::endl;//вывод AAAAAAAAAAAAAAAAAA\n24
     
     //теперь с хуком 
     svc_hook((void*)(region+16),(void*)(region+24),svc_handler_test,svc_ret_handler_test);
     
-    std::cout<<logg("huy\n")<<std::endl;//вывод hello\n bobra\n7777
+    std::cout<<logg("huy\n")<<std::endl;//вывод hello\n7777
     
     return 0;
 }
